@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DesignPick — 精选网站灵感 × AI 提示词生成</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◉</span>
+        <span class="logo-text">DesignPick</span>
+        <span class="logo-badge">AI</span>
+      </div>
+      <p class="header-sub">精选全球优秀网站 → 浏览体验 → 查看设计分析 → AI 生成代码</p>
+    </div>
+  </header>
+
+  <!-- Filters -->
+  <section class="filters">
+    <div class="filters-inner">
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">平台</span>
+          <div class="chip-group" id="platformFilters">
+            <button class="chip active" data-platform="all">全部</button>
+            <button class="chip" data-platform="web">🖥 网页</button>
+            <button class="chip" data-platform="mobile">📱 移动端</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">来源</span>
+          <div class="chip-group" id="sourceFilters">
+            <button class="chip active" data-source="all">全部</button>
+            <button class="chip" data-source="awwwards-sotd">🏆 SOTD</button>
+            <button class="chip" data-source="awwwards-sotm">📅 SOTM</button>
+            <button class="chip" data-source="awwwards-soty">👑 SOTY</button>
+            <button class="chip" data-source="fwa">⚡ FWA</button>
+            <button class="chip" data-source="dribbble">🎨 Dribbble</button>
+            <button class="chip" data-source="mobbin">📱 Mobbin</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">类型</span>
+          <div class="chip-group" id="categoryFilters">
+            <button class="chip active" data-category="all">全部</button>
+            <button class="chip" data-category="saas">SaaS</button>
+            <button class="chip" data-category="agency">创意机构</button>
+            <button class="chip" data-category="ecommerce">电商</button>
+            <button class="chip" data-category="portfolio">作品集</button>
+            <button class="chip" data-category="product">产品</button>
+            <button class="chip" data-category="culture">文化</button>
+            <button class="chip" data-category="creative">创意</button>
+          </div>
+        </div>
+      </div>
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="搜索网站名称、描述、标签...">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats bar -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <span id="siteCount">0</span> 个精选网站
+      <span class="stats-dot">·</span>
+      来自 Awwwards / FWA / CSS Design Awards
+    </div>
+  </div>
+
+  <!-- Site Grid -->
+  <main class="main">
+    <div class="site-grid" id="siteGrid"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <p>没有找到匹配的网站</p>
+    </div>
+  </main>
+
+  <!-- ========== MODAL ========== -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal" id="modal">
+      <button class="modal-x" id="modalX">✕</button>
+
+      <!-- Tab navigation -->
+      <div class="modal-tabs" id="modalTabs">
+        <button class="tab active" data-tab="visit">🌐 浏览网站</button>
+        <button class="tab" data-tab="analysis">🔍 设计分析</button>
+        <button class="tab" data-tab="prompt">🎯 生成提示词</button>
+      </div>
+
+      <!-- Tab: Visit / Browse -->
+      <div class="tab-panel" id="tabVisit">
+        <div class="visit-frame-wrap">
+          <iframe id="visitFrame" src="" sandbox="allow-same-origin allow-scripts allow-forms allow-popups" loading="lazy"></iframe>
+        </div>
+        <div class="visit-bar">
+          <div class="visit-info">
+            <div class="visit-left">
+              <h2 id="visitName"></h2>
+              <span class="award-badge" id="visitBadge"></span>
+            </div>
+            <a id="openNewTab" href="" target="_blank" class="btn-open-tab">
+              ↗ 新窗口打开
+            </a>
+          </div>
+          <p class="visit-desc" id="visitDesc"></p>
+          <div class="visit-meta">
+            <a id="visitUrl" href="" target="_blank" class="visit-url"></a>
+            <div class="visit-tags" id="visitTags"></div>
+          </div>
+          <p class="visit-hint">💡 如果上方无法预览，请点击「新窗口打开」直接访问网站体验</p>
+        </div>
+      </div>
+
+      <!-- Tab: Analysis -->
+      <div class="tab-panel" id="tabAnalysis" style="display:none">
+        <div class="analysis-header">
+          <div>
+            <h2 id="analysisName"></h2>
+            <span class="award-badge" id="analysisBadge"></span>
+          </div>
+          <p class="analysis-desc" id="analysisDesc"></p>
+        </div>
+        <div class="analysis-grid" id="analysisGrid"></div>
+        <div class="tech-highlights">
+          <h3>🛠 技术亮点</h3>
+          <div class="tech-badges" id="techBadges"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Prompt -->
+      <div class="tab-panel" id="tabPrompt" style="display:none">
+        <h3 class="prompt-step">Step 1: 选择技术栈</h3>
+        <div class="tech-grid" id="techGrid">
+          <button class="tech-btn" data-tech="html-css">
+            <span class="tech-icon">🌐</span><span>HTML + CSS</span>
+          </button>
+          <button class="tech-btn" data-tech="tailwind">
+            <span class="tech-icon">🎨</span><span>Tailwind CSS</span>
+          </button>
+          <button class="tech-btn" data-tech="react">
+            <span class="tech-icon">⚛️</span><span>React</span>
+          </button>
+          <button class="tech-btn" data-tech="vue">
+            <span class="tech-icon">💚</span><span>Vue 3</span>
+          </button>
+          <button class="tech-btn" data-tech="nextjs">
+            <span class="tech-icon">▲</span><span>Next.js</span>
+          </button>
+          <button class="tech-btn" data-tech="nuxt">
+            <span class="tech-icon">🟢</span><span>Nuxt 3</span>
+          </button>
+        </div>
+
+        <h3 class="prompt-step">Step 2: 选择页面类型</h3>
+        <div class="chip-group page-type-chips" id="pageTypeChips">
+          <button class="chip active" data-page="landing">Landing Page</button>
+          <button class="chip" data-page="dashboard">Dashboard</button>
+          <button class="chip" data-page="saas">SaaS 产品页</button>
+          <button class="chip" data-page="ecommerce">电商页面</button>
+          <button class="chip" data-page="portfolio">作品集</button>
+          <button class="chip" data-page="agency">创意机构</button>
+          <button class="chip" data-page="restaurant">品牌官网</button>
+        </div>
+
+        <button class="btn-gen" id="btnGen" disabled>选择技术栈后生成提示词 →</button>
+
+        <div class="prompt-result" id="promptResult" style="display:none">
+          <h3 class="prompt-step">🎯 生成的提示词</h3>
+          <p class="prompt-hint">复制以下提示词，粘贴到 Cursor / Claude / Copilot 等 AI 编程工具中</p>
+          <div class="prompt-box">
+            <pre id="promptText"></pre>
+          </div>
+          <div class="prompt-actions">
+            <button class="btn-copy" id="btnCopy">📋 复制提示词</button>
+            <button class="btn-retry" id="btnRetry">🔄 重新选择</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">已复制到剪贴板 ✓</div>
+
+  <footer class="footer">
+    <p>DesignPick — 发现灵感，AI 生成代码</p>
+  </footer>
+
+  <script src="sites-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
